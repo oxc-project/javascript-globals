@@ -1,6 +1,6 @@
 {
   "devDependencies": {
-    "globals": "^17.14.0"
+    "globals": "^17.15.0"
   },
   "packageManager": "pnpm@12.7.0"
 }

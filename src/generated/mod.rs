@@ -11,7 +11,7 @@
 
 use super::{GlobalNames, GlobalSet, Globals};
 
-const DATA: &[u8; 34212] = include_bytes!("data.bin");
+const DATA: &[u8; 34245] = include_bytes!("data.bin");
 
 const fn bytes<const START: usize, const LEN: usize>() -> [u8; LEN] {
     let mut values = [0; LEN];
@@ -52,8 +52,8 @@ const fn u32s<const START: usize, const LEN: usize>() -> [u32; LEN] {
 
 // Preserve the map-compatible iterator item type without emitting one Rust string literal per
 // name. Every reference points into the single name blob owned by `GLOBAL_NAMES`.
-const fn global_name_refs(names: &'static [u8], offsets: &'static [u16]) -> [&'static str; 1657] {
-    let mut refs = [""; 1657];
+const fn global_name_refs(names: &'static [u8], offsets: &'static [u16]) -> [&'static str; 1659] {
+    let mut refs = [""; 1659];
     let mut index = 0;
     while index < refs.len() {
         let start = offsets[index] as usize;
@@ -68,7 +68,7 @@ const fn global_name_refs(names: &'static [u8], offsets: &'static [u16]) -> [&'s
     refs
 }
 
-pub(super) const GLOBAL_NAME_COUNT: usize = 1657;
+pub(super) const GLOBAL_NAME_COUNT: usize = 1659;
 pub(super) const GLOBAL_NAME_BYTES: usize = 208;
 
 // A ptrhash output slot is the global's shared numeric ID. `GlobalNames::get` verifies the string
@@ -77,37 +77,37 @@ pub(super) static GLOBAL_NAMES: GlobalNames = GlobalNames {
     seed: 16287231350648472473,
     pilots: &bytes::<0x0000, 556>(),
     remap: &u32s::<0x022c, 17>(),
-    names: &bytes::<0x0270, 22446>(),
-    offsets: &u16s::<0x5a1e, 1658>(),
+    names: &bytes::<0x0270, 22475>(),
+    offsets: &u16s::<0x5a3b, 1660>(),
 };
 
-pub(super) static GLOBAL_NAME_REFS: [&str; 1657] =
+pub(super) static GLOBAL_NAME_REFS: [&str; 1659] =
     global_name_refs(GLOBAL_NAMES.names, GLOBAL_NAMES.offsets);
 
 // Each set references its member bitset and sorted writable-ID slice inside `data.bin`. Equal sets
 // are emitted as aliases by the generator.
 #[rustfmt::skip]
-pub static GLOBALS_BUILTIN: GlobalSet = GlobalSet { members: &bytes::<0x6712, 208>(), writable: &u16s::<0x67e2, 0>() };
+pub static GLOBALS_BUILTIN: GlobalSet = GlobalSet { members: &bytes::<0x6733, 208>(), writable: &u16s::<0x6803, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_ES6: GlobalSet = GlobalSet { members: &bytes::<0x67e2, 208>(), writable: &u16s::<0x68b2, 0>() };
+pub static GLOBALS_ES6: GlobalSet = GlobalSet { members: &bytes::<0x6803, 208>(), writable: &u16s::<0x68d3, 0>() };
 
 pub use GLOBALS_ES6 as GLOBALS_ES2015;
 
 pub use GLOBALS_ES6 as GLOBALS_ES2016;
 
 #[rustfmt::skip]
-pub static GLOBALS_ES2017: GlobalSet = GlobalSet { members: &bytes::<0x68b2, 208>(), writable: &u16s::<0x6982, 0>() };
+pub static GLOBALS_ES2017: GlobalSet = GlobalSet { members: &bytes::<0x68d3, 208>(), writable: &u16s::<0x69a3, 0>() };
 
 pub use GLOBALS_ES2017 as GLOBALS_ES2018;
 
 pub use GLOBALS_ES2017 as GLOBALS_ES2019;
 
 #[rustfmt::skip]
-pub static GLOBALS_ES2020: GlobalSet = GlobalSet { members: &bytes::<0x6982, 208>(), writable: &u16s::<0x6a52, 0>() };
+pub static GLOBALS_ES2020: GlobalSet = GlobalSet { members: &bytes::<0x69a3, 208>(), writable: &u16s::<0x6a73, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_ES2021: GlobalSet = GlobalSet { members: &bytes::<0x6a52, 208>(), writable: &u16s::<0x6b22, 0>() };
+pub static GLOBALS_ES2021: GlobalSet = GlobalSet { members: &bytes::<0x6a73, 208>(), writable: &u16s::<0x6b43, 0>() };
 
 pub use GLOBALS_ES2021 as GLOBALS_ES2022;
 
@@ -116,99 +116,99 @@ pub use GLOBALS_ES2021 as GLOBALS_ES2023;
 pub use GLOBALS_ES2021 as GLOBALS_ES2024;
 
 #[rustfmt::skip]
-pub static GLOBALS_ES2025: GlobalSet = GlobalSet { members: &bytes::<0x6b22, 208>(), writable: &u16s::<0x6bf2, 0>() };
+pub static GLOBALS_ES2025: GlobalSet = GlobalSet { members: &bytes::<0x6b43, 208>(), writable: &u16s::<0x6c13, 0>() };
 
 pub use GLOBALS_ES2025 as GLOBALS_ES2026;
 
 #[rustfmt::skip]
-pub static GLOBALS_AUDIOWORKLET: GlobalSet = GlobalSet { members: &bytes::<0x6bf2, 208>(), writable: &u16s::<0x6cc2, 0>() };
+pub static GLOBALS_AUDIOWORKLET: GlobalSet = GlobalSet { members: &bytes::<0x6c13, 208>(), writable: &u16s::<0x6ce3, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_BROWSER: GlobalSet = GlobalSet { members: &bytes::<0x6cc2, 208>(), writable: &u16s::<0x6d92, 126>() };
+pub static GLOBALS_BROWSER: GlobalSet = GlobalSet { members: &bytes::<0x6ce3, 208>(), writable: &u16s::<0x6db3, 126>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_BUN: GlobalSet = GlobalSet { members: &bytes::<0x6e8e, 208>(), writable: &u16s::<0x6f5e, 2>() };
+pub static GLOBALS_BUN: GlobalSet = GlobalSet { members: &bytes::<0x6eaf, 208>(), writable: &u16s::<0x6f7f, 2>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_NODE: GlobalSet = GlobalSet { members: &bytes::<0x6f62, 208>(), writable: &u16s::<0x7032, 1>() };
+pub static GLOBALS_NODE: GlobalSet = GlobalSet { members: &bytes::<0x6f83, 208>(), writable: &u16s::<0x7053, 1>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_SHARED_NODE_BROWSER: GlobalSet = GlobalSet { members: &bytes::<0x7034, 208>(), writable: &u16s::<0x7104, 0>() };
+pub static GLOBALS_SHARED_NODE_BROWSER: GlobalSet = GlobalSet { members: &bytes::<0x7055, 208>(), writable: &u16s::<0x7125, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_WORKER: GlobalSet = GlobalSet { members: &bytes::<0x7104, 208>(), writable: &u16s::<0x71d4, 9>() };
+pub static GLOBALS_WORKER: GlobalSet = GlobalSet { members: &bytes::<0x7125, 208>(), writable: &u16s::<0x71f5, 9>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_SERVICEWORKER: GlobalSet = GlobalSet { members: &bytes::<0x71e6, 208>(), writable: &u16s::<0x72b6, 25>() };
+pub static GLOBALS_SERVICEWORKER: GlobalSet = GlobalSet { members: &bytes::<0x7207, 208>(), writable: &u16s::<0x72d7, 25>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_AMD: GlobalSet = GlobalSet { members: &bytes::<0x72e8, 208>(), writable: &u16s::<0x73b8, 0>() };
+pub static GLOBALS_AMD: GlobalSet = GlobalSet { members: &bytes::<0x7309, 208>(), writable: &u16s::<0x73d9, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_APPLESCRIPT: GlobalSet = GlobalSet { members: &bytes::<0x73b8, 208>(), writable: &u16s::<0x7488, 0>() };
+pub static GLOBALS_APPLESCRIPT: GlobalSet = GlobalSet { members: &bytes::<0x73d9, 208>(), writable: &u16s::<0x74a9, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_ASTRO: GlobalSet = GlobalSet { members: &bytes::<0x7488, 208>(), writable: &u16s::<0x7558, 0>() };
+pub static GLOBALS_ASTRO: GlobalSet = GlobalSet { members: &bytes::<0x74a9, 208>(), writable: &u16s::<0x7579, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_ATOMTEST: GlobalSet = GlobalSet { members: &bytes::<0x7558, 208>(), writable: &u16s::<0x7628, 0>() };
+pub static GLOBALS_ATOMTEST: GlobalSet = GlobalSet { members: &bytes::<0x7579, 208>(), writable: &u16s::<0x7649, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_COMMONJS: GlobalSet = GlobalSet { members: &bytes::<0x7628, 208>(), writable: &u16s::<0x76f8, 1>() };
+pub static GLOBALS_COMMONJS: GlobalSet = GlobalSet { members: &bytes::<0x7649, 208>(), writable: &u16s::<0x7719, 1>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_EMBERTEST: GlobalSet = GlobalSet { members: &bytes::<0x76fa, 208>(), writable: &u16s::<0x77ca, 0>() };
+pub static GLOBALS_EMBERTEST: GlobalSet = GlobalSet { members: &bytes::<0x771b, 208>(), writable: &u16s::<0x77eb, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_GREASEMONKEY: GlobalSet = GlobalSet { members: &bytes::<0x77ca, 208>(), writable: &u16s::<0x789a, 0>() };
+pub static GLOBALS_GREASEMONKEY: GlobalSet = GlobalSet { members: &bytes::<0x77eb, 208>(), writable: &u16s::<0x78bb, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_JASMINE: GlobalSet = GlobalSet { members: &bytes::<0x789a, 208>(), writable: &u16s::<0x796a, 0>() };
+pub static GLOBALS_JASMINE: GlobalSet = GlobalSet { members: &bytes::<0x78bb, 208>(), writable: &u16s::<0x798b, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_JEST: GlobalSet = GlobalSet { members: &bytes::<0x796a, 208>(), writable: &u16s::<0x7a3a, 0>() };
+pub static GLOBALS_JEST: GlobalSet = GlobalSet { members: &bytes::<0x798b, 208>(), writable: &u16s::<0x7a5b, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_JQUERY: GlobalSet = GlobalSet { members: &bytes::<0x7a3a, 208>(), writable: &u16s::<0x7b0a, 0>() };
+pub static GLOBALS_JQUERY: GlobalSet = GlobalSet { members: &bytes::<0x7a5b, 208>(), writable: &u16s::<0x7b2b, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_METEOR: GlobalSet = GlobalSet { members: &bytes::<0x7b0a, 208>(), writable: &u16s::<0x7bda, 0>() };
+pub static GLOBALS_METEOR: GlobalSet = GlobalSet { members: &bytes::<0x7b2b, 208>(), writable: &u16s::<0x7bfb, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_MOCHA: GlobalSet = GlobalSet { members: &bytes::<0x7bda, 208>(), writable: &u16s::<0x7caa, 0>() };
+pub static GLOBALS_MOCHA: GlobalSet = GlobalSet { members: &bytes::<0x7bfb, 208>(), writable: &u16s::<0x7ccb, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_MONGO: GlobalSet = GlobalSet { members: &bytes::<0x7caa, 208>(), writable: &u16s::<0x7d7a, 0>() };
+pub static GLOBALS_MONGO: GlobalSet = GlobalSet { members: &bytes::<0x7ccb, 208>(), writable: &u16s::<0x7d9b, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_NASHORN: GlobalSet = GlobalSet { members: &bytes::<0x7d7a, 208>(), writable: &u16s::<0x7e4a, 0>() };
+pub static GLOBALS_NASHORN: GlobalSet = GlobalSet { members: &bytes::<0x7d9b, 208>(), writable: &u16s::<0x7e6b, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_PROTRACTOR: GlobalSet = GlobalSet { members: &bytes::<0x7e4a, 208>(), writable: &u16s::<0x7f1a, 0>() };
+pub static GLOBALS_PROTRACTOR: GlobalSet = GlobalSet { members: &bytes::<0x7e6b, 208>(), writable: &u16s::<0x7f3b, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_PROTOTYPEJS: GlobalSet = GlobalSet { members: &bytes::<0x7f1a, 208>(), writable: &u16s::<0x7fea, 0>() };
+pub static GLOBALS_PROTOTYPEJS: GlobalSet = GlobalSet { members: &bytes::<0x7f3b, 208>(), writable: &u16s::<0x800b, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_PHANTOMJS: GlobalSet = GlobalSet { members: &bytes::<0x7fea, 208>(), writable: &u16s::<0x80ba, 5>() };
+pub static GLOBALS_PHANTOMJS: GlobalSet = GlobalSet { members: &bytes::<0x800b, 208>(), writable: &u16s::<0x80db, 5>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_SHELLJS: GlobalSet = GlobalSet { members: &bytes::<0x80c4, 208>(), writable: &u16s::<0x8194, 0>() };
+pub static GLOBALS_SHELLJS: GlobalSet = GlobalSet { members: &bytes::<0x80e5, 208>(), writable: &u16s::<0x81b5, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_SVELTE: GlobalSet = GlobalSet { members: &bytes::<0x8194, 208>(), writable: &u16s::<0x8264, 0>() };
+pub static GLOBALS_SVELTE: GlobalSet = GlobalSet { members: &bytes::<0x81b5, 208>(), writable: &u16s::<0x8285, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_WEBEXTENSIONS: GlobalSet = GlobalSet { members: &bytes::<0x8264, 208>(), writable: &u16s::<0x8334, 0>() };
+pub static GLOBALS_WEBEXTENSIONS: GlobalSet = GlobalSet { members: &bytes::<0x8285, 208>(), writable: &u16s::<0x8355, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_QUNIT: GlobalSet = GlobalSet { members: &bytes::<0x8334, 208>(), writable: &u16s::<0x8404, 0>() };
+pub static GLOBALS_QUNIT: GlobalSet = GlobalSet { members: &bytes::<0x8355, 208>(), writable: &u16s::<0x8425, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_VITEST: GlobalSet = GlobalSet { members: &bytes::<0x8404, 208>(), writable: &u16s::<0x84d4, 0>() };
+pub static GLOBALS_VITEST: GlobalSet = GlobalSet { members: &bytes::<0x8425, 208>(), writable: &u16s::<0x84f5, 0>() };
 
 #[rustfmt::skip]
-pub static GLOBALS_VUE: GlobalSet = GlobalSet { members: &bytes::<0x84d4, 208>(), writable: &u16s::<0x85a4, 0>() };
+pub static GLOBALS_VUE: GlobalSet = GlobalSet { members: &bytes::<0x84f5, 208>(), writable: &u16s::<0x85c5, 0>() };
 
 pub(super) static ENVIRONMENTS: [(&str, &GlobalSet); 44] = [
     ("builtin", &GLOBALS_BUILTIN),
